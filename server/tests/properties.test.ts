@@ -90,6 +90,18 @@ describe('public properties', () => {
     expect(res.body.data.map((p: { title: string }) => p.title)).toEqual(['Lakeview penthouse']);
   });
 
+  it('search matches city, area and partial words, and treats input as literal', async () => {
+    await makeProperty({ title: 'Plain flat', address: { city: 'Delhi', locality: 'Dwarka Mor' } });
+    await makeProperty({ title: 'Other flat', address: { city: 'Delhi', locality: 'Nawada' } });
+    await makeProperty({ title: 'Far flat', address: { city: 'Lucknow' } });
+    const titles = async (q: string) =>
+      (await request(app).get(`${P}?q=${encodeURIComponent(q)}`)).body.data.length;
+    expect(await titles('delhi')).toBe(2);
+    expect(await titles('dwar')).toBe(1);
+    expect(await titles('delhi nawada')).toBe(1);
+    expect(await titles('.*')).toBe(0);
+  });
+
   it('rejects invalid, unknown and inconsistent query params', async () => {
     for (const qs of [
       'bhk=abc',

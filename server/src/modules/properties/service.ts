@@ -80,7 +80,16 @@ export function buildFilter(q: ListQuery): QueryFilter<PropertyDoc> {
       ...(q.maxPrice !== undefined && { $lte: q.maxPrice }),
     };
   }
-  if (q.q) f.$text = { $search: q.q };
+  if (q.q) {
+    // Every word must appear (partial words ok) in the title, area, address line or city.
+    // shortcut: unindexed regex scan, fine for one dealer's portfolio; switch to a text/search index if listings reach the thousands.
+    const fields = ['title', 'address.locality', 'address.line', 'address.city'];
+    f.$and = q.q
+      .trim()
+      .split(/\s+/)
+      .slice(0, 6)
+      .map((w) => ({ $or: fields.map((k) => ({ [k]: new RegExp(escapeRegex(w), 'i') })) }));
+  }
   return f;
 }
 
