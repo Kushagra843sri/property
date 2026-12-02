@@ -113,5 +113,154 @@
       },
       "videoUrl": "https://iframe.mediadelivery.net/embed/823842/df7c348c-6df6-4dc4-afb6-adfcd1677962"
     }
+  },
+  {
+    "property": {
+      "title": "2 BHK flat for rent on the first floor, Subhash Nagar",
+      "type": "flat",
+      "purpose": "rent",
+      "price": 31000,
+      "priceUnit": "per-month",
+      "bhk": 2,
+      "floor": 1,
+      "description": "2 BHK flat on the first floor at 7/120, Subhash Nagar.",
+      "address": {
+        "locality": "Subhash Nagar",
+        "city": "Delhi",
+        "state": "Delhi",
+        "line": "7/120"
+      }
+    },
+    "photos": "d-23.53.14"
+  },
+  {
+    "property": {
+      "title": "2 BHK fully furnished independent flat for rent in Subhash Nagar",
+      "type": "flat",
+      "purpose": "rent",
+      "price": 27000,
+      "priceUnit": "per-month",
+      "bhk": 2,
+      "furnishing": "furnished",
+      "description": "Fully furnished independent 2 BHK flat in Subhash Nagar, available directly from the owner. Asking rent ₹27,000.",
+      "address": {
+        "locality": "Subhash Nagar",
+        "city": "Delhi",
+        "state": "Delhi"
+      }
+    },
+    "photos": "d-23.53.44"
+  },
+  {
+    "property": {
+      "title": "2 BHK fully furnished flat for rent in Sewak Park, near NSUT",
+      "type": "flat",
+      "purpose": "rent",
+      "price": 26000,
+      "priceUnit": "per-month",
+      "bhk": 2,
+      "furnishing": "furnished",
+      "amenities": ["Lift", "Car parking"],
+      "description": "Fully furnished 2 BHK flat on the upper ground floor with lift and car parking, near NSUT college. Rent ₹26,000 including maintenance.",
+      "address": {
+        "locality": "Sewak Park",
+        "city": "Delhi",
+        "state": "Delhi"
+      }
+    },
+    "video": "v-12.48.50.mp4"
+  },
+  {
+    "property": {
+      "title": "4 BHK duplex for rent in SOM Apartment, Dwarka Sector 6",
+      "type": "flat",
+      "purpose": "rent",
+      "price": 100000,
+      "priceUnit": "per-month",
+      "bhk": 4,
+      "description": "4 BHK duplex in SOM Apartment, Sector 6, Dwarka. Rent ₹1 lakh per month, negotiable.",
+      "address": {
+        "locality": "Dwarka Sector 6",
+        "city": "Delhi",
+        "state": "Delhi"
+      }
+    },
+    "video": "v-13.15.51.mp4"
+  },
+  {
+    "property": {
+      "title": "3 BHK 3 bath flat for rent in Udyog Vihar, Sector 22",
+      "type": "flat",
+      "purpose": "rent",
+      "price": 75000,
+      "priceUnit": "per-month",
+      "bhk": 3,
+      "bathrooms": 3,
+      "description": "3 BHK flat with 3 bathrooms in Udyog Vihar, Sector 22. Rent ₹75,000 per month, negotiable.",
+      "address": {
+        "locality": "Udyog Vihar Sector 22",
+        "city": "Gurugram",
+        "state": "Haryana"
+      }
+    },
+    "photos": "d-23.57.45"
+  },
+  {
+    "property": {
+      "title": "2 BHK flat for sale on Solanki Road",
+      "type": "flat",
+      "purpose": "buy",
+      "price": 2500000,
+      "priceUnit": "total",
+      "bhk": 2,
+      "amenities": ["Bike parking"],
+      "description": "2 BHK on the upper ground floor of an L-type building on a 20 x 20 ft road, with bike parking. Price ₹25 lakh.",
+      "address": {
+        "locality": "Solanki Road",
+        "city": "Delhi",
+        "state": "Delhi"
+      }
+    },
+    "video": "v-13.38.39.mp4"
+  },
+  {
+    "property": {
+      "title": "Flat for rent in Gold View Condos, Dwarka Sector 19B",
+      "type": "flat",
+      "purpose": "rent",
+      "price": 90000,
+      "priceUnit": "per-month",
+      "floor": 7,
+      "description": "Flat on the 7th floor of Gold View Condos, Sector 19B, Dwarka. Rent ₹90,000 per month, negotiable.",
+      "address": {
+        "locality": "Dwarka Sector 19B",
+        "city": "Delhi",
+        "state": "Delhi"
+      }
+    },
+    "video": "v-16.26.50.mp4"
+  },
+  {
+    "property": {
+      "title": "4 BHK fully furnished flat for rent in Delhi State, Dwarka Sector 19",
+      "type": "flat",
+      "purpose": "rent",
+      "price": 85000,
+      "priceUnit": "per-month",
+      "bhk": 4,
+      "bathrooms": 3,
+      "floor": 4,
+      "furnishing": "furnished",
+      "amenities": ["AC in all rooms", "WiFi", "Sofa set", "Modular kitchen", "Geyser"],
+      "description": "210 gaj, 4 BHK on the 4th floor, fully furnished (no fridge). Air conditioning in every room, WiFi, sofa set, modular kitchen and 3 bathrooms with geyser.",
+      "address": {
+        "locality": "Dwarka Sector 19",
+        "city": "Delhi",
+        "state": "Delhi",
+        "line": "Delhi State"
+      }
+    },
+    "photos": "d-00.16",
+    "video": "v-16.28.04.mp4"
   }
 ]
