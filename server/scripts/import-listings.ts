@@ -1,7 +1,7 @@
 /**
- * One-off import of the dealer's first listings (data in initial-listings.json).
+ * Import of the dealer's listings from a data file in this folder.
  *
- *   npx tsx scripts/import-listings.ts <folder-with-the-photos>
+ *   npx tsx scripts/import-listings.ts <media-folder> [data-file.json]
  *
  * Uses whatever database and image store the server's env points at, so on the live server the
  * photos go to Cloudinary. Skips a listing whose title already exists. The Bunny video links in the
@@ -27,9 +27,9 @@ interface Entry {
 
 const IMAGE = /\.(jpe?g|png|webp)$/i;
 
-export async function importListings(photoDir: string) {
+export async function importListings(photoDir: string, dataFile = 'initial-listings.json') {
   const entries = JSON.parse(
-    await readFile(new URL('./initial-listings.json', import.meta.url), 'utf8'),
+    await readFile(new URL(`./${dataFile}`, import.meta.url), 'utf8'),
   ) as Entry[];
   const photos = (await readdir(photoDir)).filter((f) => IMAGE.test(f)).sort();
   for (const e of entries) {
@@ -81,9 +81,10 @@ export async function importListings(photoDir: string) {
 
 if (process.argv[1]?.endsWith('import-listings.ts')) {
   const dir = process.argv[2];
-  if (!dir) throw new Error('Usage: tsx scripts/import-listings.ts <photo-folder>');
+  if (!dir)
+    throw new Error('Usage: tsx scripts/import-listings.ts <media-folder> [data-file.json]');
   const { connectDb } = await import('../src/config/db.js');
   await connectDb();
-  await importListings(dir);
+  await importListings(dir, process.argv[3]);
   process.exit(0);
 }

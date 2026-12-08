@@ -1,0 +1,85 @@
+[
+  {
+    "video": "WhatsApp Video 2026-12-07 at 13.00.21.mp4",
+    "property": {
+      "title": "3 BHK furnished independent flat for rent on Gurudwara Road",
+      "type": "flat",
+      "purpose": "rent",
+      "price": 21000,
+      "priceUnit": "per-month",
+      "bhk": 3,
+      "furnishing": "furnished",
+      "amenities": ["Lift", "Car parking"],
+      "description": "Furnished, front-side independent 3 BHK flat with lift and car parking, on Gurudwara Road near Mohan Medicos. Rent ₹21,000 per month.",
+      "address": {
+        "locality": "Gurudwara Road",
+        "line": "Near Mohan Medicos",
+        "city": "Delhi",
+        "state": "Delhi"
+      }
+    }
+  },
+  {
+    "video": "WhatsApp Video 2026-12-06 at 19.53.57.mp4",
+    "property": {
+      "title": "3 BHK fully furnished flat for rent, 100 m from Nawada Metro",
+      "type": "flat",
+      "purpose": "rent",
+      "price": 30000,
+      "priceUnit": "per-month",
+      "bhk": 3,
+      "furnishing": "furnished",
+      "amenities": ["Lift", "Parking"],
+      "description": "Fully furnished 3 BHK flat with lift and parking, only 100 metres from Nawada Metro. Rent ₹30,000 per month.",
+      "address": { "locality": "Nawada", "city": "Delhi", "state": "Delhi" }
+    }
+  },
+  {
+    "video": "WhatsApp Video 2026-12-06 at 19.53.56.mp4",
+    "property": {
+      "title": "3 BHK fully furnished flat for rent in Dwarka Sector 3",
+      "type": "flat",
+      "purpose": "rent",
+      "price": 24000,
+      "priceUnit": "per-month",
+      "bhk": 3,
+      "floor": 3,
+      "furnishing": "furnished",
+      "amenities": ["Lift", "Car parking"],
+      "description": "Fully furnished 3 BHK flat on the 3rd floor with lift and car parking in Dwarka Sector 3. Rent ₹24,000 per month.",
+      "address": { "locality": "Dwarka Sector 3", "city": "Delhi", "state": "Delhi" }
+    }
+  },
+  {
+    "video": "WhatsApp Video 2026-12-06 at 19.53.55.mp4",
+    "property": {
+      "title": "2 BHK semi-furnished front-side flat for rent near Dwarka Mor",
+      "type": "flat",
+      "purpose": "rent",
+      "price": 14000,
+      "priceUnit": "per-month",
+      "bhk": 2,
+      "floor": 2,
+      "furnishing": "semi-furnished",
+      "amenities": ["Bike parking"],
+      "description": "Semi-furnished 2 BHK flat on the 2nd floor, front side, with bike parking (no lift). Only 500 metres from Dwarka Mor. Rent ₹14,000 per month.",
+      "address": { "locality": "Dwarka Mor", "city": "Delhi", "state": "Delhi" }
+    }
+  },
+  {
+    "video": "WhatsApp Video 2026-12-06 at 19.53.55 (1).mp4",
+    "property": {
+      "title": "3 BHK semi-furnished single-unit flat for rent in Dwarka Sector 15",
+      "type": "flat",
+      "purpose": "rent",
+      "price": 28000,
+      "priceUnit": "per-month",
+      "bhk": 3,
+      "floor": 2,
+      "furnishing": "semi-furnished",
+      "amenities": ["Lift", "Car parking"],
+      "description": "Semi-furnished single-unit 3 BHK flat on the 2nd floor with lift and car parking in Dwarka Sector 15. Rent ₹28,000 per month.",
+      "address": { "locality": "Dwarka Sector 15", "city": "Delhi", "state": "Delhi" }
+    }
+  }
+]
