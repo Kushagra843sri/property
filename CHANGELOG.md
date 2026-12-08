@@ -6,6 +6,7 @@ All notable user-visible changes. Format: [Keep a Changelog](https://keepachange
 
 ### Added
 
+- Reviews on every listing: signed-in users rate it out of 5 and leave a comment; the admin can hide or delete reviews.
 - Deployment guide, admin guide and handover notes (drafts); `create-admin` command; pluggable rate-limit storage.
 
 - Admin panel: sign in, dashboard, listings manager with photo upload and reordering, leads with status and notes, interests, enquiries, CSV export.

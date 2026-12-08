@@ -83,6 +83,14 @@ user (ref), property (ref), createdAt, notified (bool)
 
 Unique index: `(user, property)`.
 
+**Review**
+
+```
+user (ref), property (ref), rating (1-5), comment (<=1000), hidden (bool, admin), createdAt, updatedAt
+```
+
+Unique index: `(user, property)`.
+
 **Enquiry** (contact form)
 
 ```
@@ -126,6 +134,7 @@ Auth
 User (auth required)
 
 - `POST /properties/:id/interest` · `DELETE /properties/:id/interest`
+- `GET /properties/:id/reviews` (public) · `GET /properties/:id/reviews/mine` · `POST/DELETE /properties/:id/reviews`
 - `GET /me/interests` · `PATCH /me` (name, consent, phone) · `DELETE /me` (withdraw consent / delete)
 
 Admin (admin role)
@@ -134,6 +143,7 @@ Admin (admin role)
 - `GET /admin/users` · `PATCH /admin/users/:id` (status, notes)
 - `GET /admin/interests` (filter by property/user/date)
 - `GET /admin/enquiries` · `PATCH /admin/enquiries/:id`
+- `GET /admin/reviews` · `PATCH /admin/reviews/:id` (hide) · `DELETE /admin/reviews/:id`
 - `GET /admin/export/leads.csv`
 - `GET /admin/stats` — dashboard counts
 

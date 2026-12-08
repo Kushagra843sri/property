@@ -5,6 +5,7 @@ import { requireAuth } from '../../middleware/auth.js';
 import { validate } from '../../middleware/validate.js';
 import { Interest } from '../../models/interest.js';
 import { RefreshToken } from '../../models/refreshToken.js';
+import { Review } from '../../models/review.js';
 import { User } from '../../models/user.js';
 import { AppError } from '../../utils/errors.js';
 import { logger } from '../../utils/logger.js';
@@ -79,12 +80,13 @@ meRouter.patch('/', validate({ body: patchBody }), async (req, res) => {
   res.json({ data: { user: publicUser(user) } });
 });
 
-// Permanent self-deletion of the account, its interests and sessions.
+// Permanent self-deletion of the account, its interests, reviews and sessions.
 meRouter.delete('/', async (req, res) => {
   if (req.auth!.role === 'admin') throw AppError.forbidden('Admin accounts cannot be self-deleted');
   const id = req.auth!.userId;
   await Promise.all([
     Interest.deleteMany({ user: id }),
+    Review.deleteMany({ user: id }),
     RefreshToken.deleteMany({ user: id }),
     User.deleteOne({ _id: id }),
   ]);

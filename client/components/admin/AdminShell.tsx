@@ -9,6 +9,7 @@ import {
   Inbox,
   LayoutDashboard,
   LogOut,
+  Star,
   Users,
 } from 'lucide-react';
 import { SITE } from '@/lib/site';
@@ -21,6 +22,7 @@ const LINKS = [
   { href: '/admin/leads', label: 'Leads', icon: Users },
   { href: '/admin/interests', label: 'Interests', icon: Heart },
   { href: '/admin/enquiries', label: 'Enquiries', icon: Inbox },
+  { href: '/admin/reviews', label: 'Reviews', icon: Star },
 ];
 
 export function AdminShell({ children }: { children: React.ReactNode }) {

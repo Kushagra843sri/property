@@ -152,6 +152,7 @@ test.describe('axe: admin', () => {
       '/admin/leads',
       '/admin/interests',
       '/admin/enquiries',
+      '/admin/reviews',
     ]) {
       await page.goto(url);
       await page.getByRole('main').waitFor();

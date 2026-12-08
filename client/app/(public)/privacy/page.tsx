@@ -23,6 +23,10 @@ export default function PrivacyPage() {
           your consent.
         </li>
         <li>When you tell us you are interested in a property: which property and when.</li>
+        <li>
+          When you review a property: your rating and comment. These are shown publicly on that
+          listing with your first name.
+        </li>
         <li>When you send an enquiry: your name, email, phone and message.</li>
         <li>
           Technical data needed to keep the site secure, such as your IP address in server logs.
@@ -46,7 +50,7 @@ export default function PrivacyPage() {
       <h2>Deleting your data</h2>
       <p>
         You can delete your account from <strong>My account</strong>. This removes your profile and
-        your recorded interests. You can also write to us at {SITE.email}.
+        your recorded interests and reviews. You can also write to us at {SITE.email}.
       </p>
 
       <h2>Who sees your information</h2>

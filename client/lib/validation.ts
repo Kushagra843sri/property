@@ -51,6 +51,11 @@ export const enquirySchema = z.object({
     .max(2000, 'Message is too long'),
 });
 
+export const reviewSchema = z.object({
+  rating: z.number().int().min(1, 'Choose a star rating').max(5),
+  comment: z.string().trim().max(1000, 'Please keep it under 1000 characters'),
+});
+
 export type FieldErrors = Record<string, string>;
 
 /** Flatten Zod issues to { field: firstMessage }. */

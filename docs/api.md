@@ -78,6 +78,22 @@ Errors: 401 · 403 consent withdrawn · 404 not found/hidden · 409 listing sold
 
 `200 { data: { interested: false } }` (idempotent).
 
+### GET /properties/:id/reviews
+
+Public. `page, limit`. `200 { data: { average, count, items: [{ id, name, rating, comment, createdAt }] }, meta }` (`name` is the first name only; `average` is null with no reviews). `404` hidden or unknown listing.
+
+### GET /properties/:id/reviews/mine
+
+Auth: user. `200 { data: { rating, comment, hidden } | null }`.
+
+### POST /properties/:id/reviews
+
+Auth: user. Rate limit: 10 per 15 min (shared with DELETE). Request: `{ rating: 1-5, comment?: up to 1000 chars }`. One per user per listing; posting again edits it. `200` same shape as `/mine`.
+
+### DELETE /properties/:id/reviews
+
+Auth: user. Removes your own review, unless the admin has hidden it. `200 { data: { deleted: true } }`.
+
 ### GET /me/interests
 
 `200 { data: [{ createdAt, property }], meta }` (hidden listings omitted).
@@ -88,7 +104,7 @@ Request: `{ name?, consent? }`. `consent:false` withdraws (account `withdrawn`, 
 
 ### DELETE /me
 
-Permanently deletes the account, its interests and sessions. `200 { data: { deleted: true } }`.
+Permanently deletes the account, its interests, reviews and sessions. `200 { data: { deleted: true } }`.
 
 ## Admin (auth: admin; all state changes are audit-logged)
 
@@ -109,4 +125,7 @@ Permanently deletes the account, its interests and sessions. `200 { data: { dele
 | `GET /admin/enquiries`                          | `status, page, limit`                                                                                                                                                                                                                                                                               |
 | `PATCH /admin/enquiries/:id`                    | `{ status: new/contacted/closed }`                                                                                                                                                                                                                                                                  |
 | `GET /admin/export/leads.csv`                   | Active, consenting users only; formula-injection safe; audit-logged                                                                                                                                                                                                                                 |
+| `GET /admin/reviews`                            | `page, limit`; includes reviewer name/email and listing summary                                                                                                                                                                                                                                     |
+| `PATCH /admin/reviews/:id`                      | `{ hidden }` hides or restores a review                                                                                                                                                                                                                                                             |
+| `DELETE /admin/reviews/:id`                     | Deletes a review permanently                                                                                                                                                                                                                                                                        |
 | `GET /admin/stats`                              | `users, newLeads, interests, newEnquiries, properties{status:count}, recentLeads[], topProperties[]`                                                                                                                                                                                                |

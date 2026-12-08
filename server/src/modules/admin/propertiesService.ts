@@ -2,6 +2,7 @@ import sharp from 'sharp';
 import { MAX_IMAGES_PER_PROPERTY } from '../../config/constants.js';
 import { Interest } from '../../models/interest.js';
 import { Property } from '../../models/property.js';
+import { Review } from '../../models/review.js';
 import { getImageStore } from '../../providers/imageStore.js';
 import { AppError } from '../../utils/errors.js';
 import { logger } from '../../utils/logger.js';
@@ -86,7 +87,7 @@ export async function updateProperty(id: string, body: UpdatePropertyBody) {
 export async function deleteProperty(id: string) {
   const p = await Property.findByIdAndDelete(id).lean();
   if (!p) throw AppError.notFound('Property not found');
-  await Interest.deleteMany({ property: id });
+  await Promise.all([Interest.deleteMany({ property: id }), Review.deleteMany({ property: id })]);
   // Image cleanup is best-effort: an orphaned remote image is harmless, a failed delete is not.
   await Promise.all(
     (p.images ?? []).map((i) =>
