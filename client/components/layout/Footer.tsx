@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { InstagramIcon } from '@/components/ui/InstagramIcon';
+import { CITIES, landingHeading, landingPath } from '@/lib/landing';
 import { NAV, SITE, whatsappLink } from '@/lib/site';
 import { Wordmark } from './Wordmark';
 
@@ -57,6 +58,15 @@ export function Footer() {
               className="inline-flex min-h-9 items-center hover:underline"
             >
               {n.label}
+            </Link>
+          ))}
+          {CITIES.map((c) => (
+            <Link
+              key={c.slug}
+              href={landingPath(c)}
+              className="inline-flex min-h-9 items-center hover:underline"
+            >
+              {landingHeading(c)}
             </Link>
           ))}
           <Link href="/privacy" className="inline-flex min-h-9 items-center hover:underline">

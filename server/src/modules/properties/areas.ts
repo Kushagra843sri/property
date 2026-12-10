@@ -23,6 +23,13 @@ const topArea = (name: string) =>
 /** Filter value for a locality query: a top-area regex, or null when the name is not a top area. */
 export const topAreaMatcher = (name: string): RegExp | null => topArea(name)?.match ?? null;
 
+/** Cities people (and the dealer) spell more than one way; a query for any spelling matches all. */
+const CITY_ALIASES: readonly RegExp[] = [/^(gurgaon|gurugram)$/i, /^(new )?delhi$/i];
+
+/** Filter value for a city query: the alias group regex, or null when the city has no alias. */
+export const cityMatcher = (name: string): RegExp | null =>
+  CITY_ALIASES.find((r) => r.test(name.trim())) ?? null;
+
 export interface AreaOption {
   name: string;
   count: number;

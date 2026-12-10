@@ -46,6 +46,7 @@ export interface Property {
   status: 'available' | 'sold' | 'rented' | 'hidden';
   featured: boolean;
   createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface User {

@@ -2,7 +2,11 @@ import type { Metadata } from 'next';
 import { LegalPage } from '@/components/layout/LegalPage';
 import { SITE } from '@/lib/site';
 
-export const metadata: Metadata = { title: 'Terms', alternates: { canonical: '/terms' } };
+export const metadata: Metadata = {
+  title: 'Terms',
+  description: `Terms of use for the ${SITE.name} website.`,
+  alternates: { canonical: '/terms' },
+};
 
 export default function TermsPage() {
   return (

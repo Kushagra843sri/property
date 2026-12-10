@@ -5,6 +5,7 @@ import { Check, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { Gallery } from '@/components/listings/Gallery';
 import { VideoStage } from '@/components/listings/VideoStage';
 import { InterestButton } from '@/components/listings/InterestButton';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { Badge } from '@/components/ui/Badge';
 import { LinkButton } from '@/components/ui/Button';
 import { ApiError, serverGet } from '@/lib/api';
@@ -32,16 +33,22 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const head = [`${specLine(p)} in ${formatLocation(p.address)}`, priceText].filter(Boolean);
   const desc = `${head.join(', ')}. ${p.description}`.slice(0, 160);
   const img = p.images[0]?.url ?? videoThumb(p.videoUrl);
+  const shareable = !!img && !img.endsWith('.svg');
   return {
     title: p.title,
     description: desc,
     alternates: { canonical: `/listings/${p.slug}` },
+    // A page's openGraph replaces the root one wholesale, so siteName/locale are repeated here.
     openGraph: {
       title: p.title,
       description: desc,
       type: 'website',
-      ...(img && !img.endsWith('.svg') ? { images: [img] } : {}),
+      siteName: SITE.name,
+      locale: 'en_IN',
+      url: `/listings/${p.slug}`,
+      ...(shareable ? { images: [img] } : {}),
     },
+    twitter: { card: shareable ? 'summary_large_image' : 'summary' },
   };
 }
 
@@ -78,6 +85,7 @@ export default async function PropertyPage({ params }: { params: Params }) {
     url: `${SITE.url}/listings/${p.slug}`,
     description: p.description,
     datePosted: p.createdAt,
+    ...(p.updatedAt && { dateModified: p.updatedAt }),
     image: p.images.length
       ? p.images.map((i) => (i.url.startsWith('/') ? `${SITE.url}${i.url}` : i.url))
       : [videoThumb(p.videoUrl)].filter(Boolean),
@@ -95,13 +103,19 @@ export default async function PropertyPage({ params }: { params: Params }) {
     },
   };
 
+  const breadcrumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Properties', item: `${SITE.url}/listings` },
+      { '@type': 'ListItem', position: 2, name: p.title },
+    ],
+  };
+
   return (
     <div className="container-page py-8 sm:py-12">
-      {/* JSON-LD: "<" is escaped so listing text can never close the script tag. */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
-      />
+      <JsonLd data={jsonLd} />
+      <JsonLd data={breadcrumbs} />
 
       <nav aria-label="Breadcrumb" className="mb-4 text-sm text-muted">
         <Link href="/listings" className="hover:underline">
