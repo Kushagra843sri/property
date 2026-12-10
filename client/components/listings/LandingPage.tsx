@@ -2,16 +2,27 @@ import Link from 'next/link';
 import { PropertyCard } from '@/components/listings/PropertyCard';
 import { LinkButton } from '@/components/ui/Button';
 import { buildQuery, serverGet } from '@/lib/api';
-import { CITIES, KINDS, landingHeading, landingPath, type City, type Kind } from '@/lib/landing';
+import {
+  AREAS,
+  CITIES,
+  KINDS,
+  isArea,
+  landingHeading,
+  landingPath,
+  type Kind,
+  type Place,
+} from '@/lib/landing';
 import { SITE } from '@/lib/site';
 import type { Property } from '@/lib/types';
 
 const LIMIT = 12;
+const chip =
+  'inline-flex min-h-11 items-center rounded-full border border-line px-4 hover:bg-raised';
 
-/** Available listings for a city (and optional kind). Never throws: an API failure reads as empty. */
-export async function loadLanding(city: City, kind?: Kind) {
+/** Available listings for a place (and optional kind). Never throws: an API failure reads as empty. */
+export async function loadLanding(place: Place, kind?: Kind) {
   const query = buildQuery({
-    city: city.apiCity,
+    ...(isArea(place) ? { locality: place.locality } : { city: place.apiCity }),
     status: 'available',
     limit: LIMIT,
     ...(kind && { type: kind.type, ...('purpose' in kind && { purpose: kind.purpose }) }),
@@ -24,11 +35,15 @@ export async function loadLanding(city: City, kind?: Kind) {
   }
 }
 
-export async function LandingPage({ city, kind }: { city: City; kind?: Kind }) {
-  const { items, total } = await loadLanding(city, kind);
-  const heading = landingHeading(city, kind);
+export async function LandingPage({ place, kind }: { place: Place; kind?: Kind }) {
+  const { items, total } = await loadLanding(place, kind);
+  const heading = landingHeading(place, kind);
   const what = kind ? kind.label.toLowerCase() : 'properties';
   const localities = [...new Set(items.map((p) => p.address.locality).filter(Boolean))].slice(0, 8);
+  const siblings = isArea(place) ? AREAS : CITIES;
+  const seeAll = isArea(place)
+    ? `/listings?locality=${encodeURIComponent(place.locality)}`
+    : `/listings?q=${encodeURIComponent(place.name)}`;
 
   return (
     <div className="container-page py-10 sm:py-14">
@@ -39,23 +54,23 @@ export async function LandingPage({ city, kind }: { city: City; kind?: Kind }) {
         /{' '}
         {kind ? (
           <>
-            <Link href={landingPath(city)} className="hover:underline">
-              {city.name}
+            <Link href={landingPath(place)} className="hover:underline">
+              {place.name}
             </Link>{' '}
             / <span aria-current="page">{kind.label}</span>
           </>
         ) : (
-          <span aria-current="page">{city.name}</span>
+          <span aria-current="page">{place.name}</span>
         )}
       </nav>
 
       <h1 className="text-[length:var(--text-3xl)]">{heading}</h1>
       <p className="mt-3 max-w-[var(--measure)] text-muted">
         {total > 0
-          ? `${SITE.name} has ${total} ${what} available in ${city.name} right now${
-              localities.length ? `, including ${localities.join(', ')}` : ''
+          ? `${SITE.name} has ${total} ${what} available in ${place.name} right now${
+              localities.length && !isArea(place) ? `, including ${localities.join(', ')}` : ''
             }. Call or WhatsApp us on ${SITE.phone} and we will arrange a visit.`
-          : `We have no ${what} listed in ${city.name} at this moment. Tell us what you need and we will find it for you.`}
+          : `We have no ${what} listed in ${place.name} at this moment. Tell us what you need and we will find it for you.`}
       </p>
 
       {items.length > 0 ? (
@@ -72,8 +87,8 @@ export async function LandingPage({ city, kind }: { city: City; kind?: Kind }) {
 
       {total > LIMIT && (
         <div className="mt-8">
-          <LinkButton href={`/listings?q=${encodeURIComponent(city.name)}`} variant="secondary">
-            See all {total} in {city.name}
+          <LinkButton href={seeAll} variant="secondary">
+            See all {total} in {place.name}
           </LinkButton>
         </div>
       )}
@@ -81,31 +96,44 @@ export async function LandingPage({ city, kind }: { city: City; kind?: Kind }) {
       {/* Internal links: spread authority across the landing pages and help people refine. */}
       <section aria-labelledby="more" className="mt-14">
         <h2 id="more" className="mb-3 text-[length:var(--text-xl)]">
-          {kind ? `More in ${city.name}` : `Browse ${city.name} by type`}
+          {kind ? `More in ${place.name}` : `Browse ${place.name} by type`}
         </h2>
         <ul className="flex flex-wrap gap-2">
           {KINDS.filter((k) => k !== kind).map((k) => (
             <li key={k.slug}>
-              <Link
-                href={landingPath(city, k)}
-                className="inline-flex min-h-11 items-center rounded-full border border-line px-4 hover:bg-raised"
-              >
-                {k.label} in {city.name}
+              <Link href={landingPath(place, k)} className={chip}>
+                {k.label} in {place.name}
               </Link>
             </li>
           ))}
-          {CITIES.filter((c) => c !== city).map((c) => (
-            <li key={c.slug}>
-              <Link
-                href={landingPath(c, kind)}
-                className="inline-flex min-h-11 items-center rounded-full border border-line px-4 hover:bg-raised"
-              >
-                {landingHeading(c, kind)}
-              </Link>
-            </li>
-          ))}
+          {siblings
+            .filter((s) => s !== place)
+            .map((s) => (
+              <li key={s.slug}>
+                <Link href={landingPath(s, kind)} className={chip}>
+                  {landingHeading(s, kind)}
+                </Link>
+              </li>
+            ))}
         </ul>
       </section>
+
+      {!isArea(place) && place.slug === 'delhi' && !kind && (
+        <section aria-labelledby="areas" className="mt-10">
+          <h2 id="areas" className="mb-3 text-[length:var(--text-xl)]">
+            Areas in Delhi we cover
+          </h2>
+          <ul className="flex flex-wrap gap-2">
+            {AREAS.map((a) => (
+              <li key={a.slug}>
+                <Link href={landingPath(a)} className={chip}>
+                  {a.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }

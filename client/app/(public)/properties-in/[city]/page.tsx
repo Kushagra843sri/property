@@ -14,5 +14,5 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function CityPage({ params }: { params: Params }) {
   const city = findCity((await params).city);
   if (!city) notFound();
-  return <LandingPage city={city} />;
+  return <LandingPage place={city} />;
 }

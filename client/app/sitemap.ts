@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { serverGet } from '@/lib/api';
 import { loadLanding } from '@/components/listings/LandingPage';
-import { CITIES, KINDS, landingPath } from '@/lib/landing';
+import { KINDS, PLACES, landingPath } from '@/lib/landing';
 import { SITE } from '@/lib/site';
 import type { Property } from '@/lib/types';
 
@@ -12,11 +12,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${SITE.url}${p}`,
   }));
   // Landing pages with no listings are noindex, so they stay out of the sitemap too.
-  const combos = CITIES.flatMap((c) => [undefined, ...KINDS].map((k) => ({ c, k })));
-  const counts = await Promise.all(combos.map(({ c, k }) => loadLanding(c, k)));
-  const landing = combos
-    .filter((_, i) => counts[i]!.total > 0)
-    .map(({ c, k }) => ({ url: `${SITE.url}${landingPath(c, k)}` }));
+  // Sequential on purpose: ~90 parallel calls could hit the API rate limit and drop pages silently.
+  // A place with no listings has no listings of any kind, so its kinds are skipped.
+  const landing: MetadataRoute.Sitemap = [];
+  for (const place of PLACES) {
+    if ((await loadLanding(place)).total === 0) continue;
+    landing.push({ url: `${SITE.url}${landingPath(place)}` });
+    for (const kind of KINDS) {
+      if ((await loadLanding(place, kind)).total > 0) {
+        landing.push({ url: `${SITE.url}${landingPath(place, kind)}` });
+      }
+    }
+  }
   const listings: MetadataRoute.Sitemap = [];
   try {
     // Walk the (capped, 50 per page) list endpoint; stop after a sane number of pages.

@@ -7,6 +7,7 @@ import { HeroVisual } from '@/components/three/HeroVisual';
 import { LinkButton } from '@/components/ui/Button';
 import { serverGet } from '@/lib/api';
 import type { AreaOption } from '@/lib/types';
+import { AREAS, landingPath } from '@/lib/landing';
 import { SERVICES, SITE } from '@/lib/site';
 import type { Property } from '@/lib/types';
 
@@ -173,16 +174,21 @@ export default async function HomePage() {
             Popular areas
           </h2>
           <ul className="mt-6 flex flex-wrap gap-2">
-            {areas.map((a) => (
-              <li key={a.name}>
-                <Link
-                  href={`/listings?locality=${encodeURIComponent(a.name)}`}
-                  className="inline-flex min-h-11 items-center rounded-pill border border-line-strong bg-raised px-4 hover:border-ink"
-                >
-                  {a.name}
-                </Link>
-              </li>
-            ))}
+            {areas.map((a) => {
+              const page = AREAS.find((x) => x.locality === a.name); // indexable page when one exists
+              return (
+                <li key={a.name}>
+                  <Link
+                    href={
+                      page ? landingPath(page) : `/listings?locality=${encodeURIComponent(a.name)}`
+                    }
+                    className="inline-flex min-h-11 items-center rounded-pill border border-line-strong bg-raised px-4 hover:border-ink"
+                  >
+                    {a.name}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </section>
       )}

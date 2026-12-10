@@ -18,5 +18,5 @@ export default async function CityKindPage({ params }: { params: Params }) {
   const city = findCity(p.city);
   const kind = findKind(p.kind);
   if (!city || !kind) notFound();
-  return <LandingPage city={city} kind={kind} />;
+  return <LandingPage place={city} kind={kind} />;
 }
