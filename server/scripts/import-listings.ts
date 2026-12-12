@@ -4,8 +4,8 @@
  *   npx tsx scripts/import-listings.ts <media-folder> [data-file.json]
  *
  * Uses whatever database and image store the server's env points at, so on the live server the
- * photos go to Cloudinary. Skips a listing whose title already exists. The Bunny video links in the
- * data are imported as they are; to change one later, edit the listing in the admin panel.
+ * photos go to Cloudinary. Skips a listing whose title already exists. Videos go to the store the env
+ * selects (Cloudinary when it is the image provider). To change one later, edit the listing in the admin panel.
  */
 import { createReadStream } from 'node:fs';
 import { readFile, readdir, stat } from 'node:fs/promises';
@@ -27,28 +27,30 @@ interface Entry {
 
 const IMAGE = /\.(jpe?g|png|webp)$/i;
 
+async function uploadVideo(dir: string, file: string, title: string) {
+  const store = getVideoStore();
+  if (!store) throw new Error('Video upload is not set up: set the Cloudinary or Bunny keys');
+  const path = join(dir, file);
+  return store.upload(createReadStream(path), (await stat(path)).size, title);
+}
+
 export async function importListings(photoDir: string, dataFile = 'initial-listings.json') {
   const entries = JSON.parse(
     await readFile(new URL(`./${dataFile}`, import.meta.url), 'utf8'),
   ) as Entry[];
   const photos = (await readdir(photoDir)).filter((f) => IMAGE.test(f)).sort();
   for (const e of entries) {
-    if (await Property.exists({ title: e.property.title })) {
-      console.info(`skip (exists): ${e.property.title}`);
+    const existing = await Property.findOne({ title: e.property.title });
+    // An existing listing is left alone, except that a dead Bunny video is replaced by a fresh upload.
+    if (existing) {
+      if (e.video && existing.videoUrl?.includes('mediadelivery.net')) {
+        existing.videoUrl = await uploadVideo(photoDir, e.video, e.property.title);
+        await existing.save();
+        console.info(`video replaced: ${e.property.title}`);
+      } else console.info(`skip (exists): ${e.property.title}`);
       continue;
     }
-    let videoUrl: string | undefined;
-    if (e.video) {
-      const store = getVideoStore();
-      if (!store)
-        throw new Error('Video upload is not set up: set BUNNY_API_KEY and BUNNY_LIBRARY_ID');
-      const path = join(photoDir, e.video);
-      videoUrl = await store.upload(
-        createReadStream(path),
-        (await stat(path)).size,
-        e.property.title,
-      );
-    }
+    const videoUrl = e.video ? await uploadVideo(photoDir, e.video, e.property.title) : undefined;
     // Straight to the model, not createProperty: that one demands a BHK, and two listings have none yet.
     const created = await Property.create({
       ...e.property,
