@@ -64,6 +64,21 @@ describe('public properties', () => {
     expect(res.body.data).toHaveLength(0);
   });
 
+  it('matches alternate spellings of the same city', async () => {
+    await makeProperty({ title: 'G1', address: { city: 'Gurgaon' } });
+    await makeProperty({ title: 'G2', address: { city: 'Gurugram' } });
+    await makeProperty({ title: 'D1', address: { city: 'New Delhi' } });
+    await makeProperty({ title: 'N1', address: { city: 'Noida' } });
+    const titles = async (city: string) =>
+      (await request(app).get(`${P}?city=${city}`)).body.data
+        .map((x: { title: string }) => x.title)
+        .sort();
+    expect(await titles('gurgaon')).toEqual(['G1', 'G2']);
+    expect(await titles('Gurugram')).toEqual(['G1', 'G2']);
+    expect(await titles('delhi')).toEqual(['D1']);
+    expect(await titles('noida')).toEqual(['N1']);
+  });
+
   it('sorts by price and paginates with a capped limit', async () => {
     for (let i = 0; i < 5; i++) await makeProperty({ price: 1000 * (i + 1), title: `P${i}` });
     const asc = await request(app).get(`${P}?sort=price_asc&limit=2&page=2`);

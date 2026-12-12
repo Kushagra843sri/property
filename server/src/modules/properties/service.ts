@@ -3,7 +3,7 @@ import type { QueryFilter, SortOrder } from 'mongoose';
 import { Property, type PropertyDoc } from '../../models/property.js';
 import { AppError } from '../../utils/errors.js';
 import { pageMeta } from '../../utils/pagination.js';
-import { topAreaMatcher } from './areas.js';
+import { cityMatcher, topAreaMatcher } from './areas.js';
 import type { ListQuery } from './schema.js';
 
 const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -22,7 +22,12 @@ export const makeSlug = (title: string) => `${slugify(title)}-${randomBytes(3).t
 
 type Img = { url: string; alt?: string | null; order?: number | null };
 // Accepts lean docs and hydrated docs alike; only the image shape needs loosening.
-type Lean = Omit<PropertyDoc, 'images'> & { _id: unknown; images?: Img[]; createdAt?: Date };
+type Lean = Omit<PropertyDoc, 'images'> & {
+  _id: unknown;
+  images?: Img[];
+  createdAt?: Date;
+  updatedAt?: Date;
+};
 
 /** Public shape: no internal counters; images ordered. */
 export function toPublic(p: Lean) {
@@ -56,6 +61,7 @@ export function toPublic(p: Lean) {
     status: p.status,
     featured: p.featured,
     createdAt: p.createdAt,
+    updatedAt: p.updatedAt,
   };
 }
 
@@ -68,7 +74,7 @@ const SORT_MAP: Record<ListQuery['sort'], Record<string, SortOrder>> = {
 
 export function buildFilter(q: ListQuery): QueryFilter<PropertyDoc> {
   const f: QueryFilter<PropertyDoc> = { status: q.status }; // hidden listings are never public
-  if (q.city) f['address.city'] = exactCi(q.city);
+  if (q.city) f['address.city'] = cityMatcher(q.city) ?? exactCi(q.city);
   if (q.locality) f['address.locality'] = topAreaMatcher(q.locality) ?? exactCi(q.locality);
   if (q.purpose) f.purpose = q.purpose;
   if (q.type) f.type = q.type;

@@ -49,7 +49,7 @@ const propertyFields = {
     .string()
     .trim()
     .max(300)
-    .regex(VIDEO_URL_PATTERN, 'Use a Bunny Stream player link')
+    .regex(VIDEO_URL_PATTERN, 'Use a Bunny Stream player link or a Cloudinary video link')
     .nullable(), // null removes the video
   status: z.enum(PROPERTY_STATUSES),
   featured: z.boolean(),

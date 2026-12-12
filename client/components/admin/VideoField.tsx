@@ -48,7 +48,7 @@ export function VideoField({
       <Field
         label="Video (optional)"
         error={error}
-        hint="Upload one from your computer, or paste a Bunny Stream player link."
+        hint="Upload one from your computer, or paste a video link (Cloudinary or Bunny Stream)."
       >
         {(a) => (
           <Input

@@ -27,6 +27,7 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     images: [{ url: '/brand/logo.jpg', width: 1200, height: 1200, alt: SITE.name }],
   },
+  twitter: { card: 'summary' },
 };
 
 export const viewport: Viewport = { themeColor: '#f5f1ea', width: 'device-width', initialScale: 1 };

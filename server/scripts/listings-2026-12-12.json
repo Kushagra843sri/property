@@ -1,0 +1,53 @@
+[
+  {
+    "video": "WhatsApp Video 2026-12-09 at 19.01.41.mp4",
+    "property": {
+      "title": "3+1 BHK flat for rent in Uttam Nagar West, 2nd floor with lift",
+      "type": "flat",
+      "purpose": "rent",
+      "price": 35000,
+      "priceUnit": "per-month",
+      "bhk": 3,
+      "floor": 2,
+      "amenities": ["Lift", "Car parking"],
+      "description": "Spacious 3+1 BHK flat on the 2nd floor with lift and car parking, in Uttam Nagar West. Rent ₹35,000 per month.",
+      "address": { "locality": "Uttam Nagar West", "city": "Delhi", "state": "Delhi" }
+    }
+  },
+  {
+    "photos": "dwarka-mor",
+    "property": {
+      "title": "2 BHK fully furnished flat for rent at Dwarka Mor, 55 Feet Road",
+      "type": "flat",
+      "purpose": "rent",
+      "price": 18000,
+      "priceUnit": "per-month",
+      "bhk": 2,
+      "floor": 4,
+      "furnishing": "furnished",
+      "amenities": [
+        "Roof access",
+        "Car parking",
+        "2 double beds with mattresses",
+        "Sofa",
+        "Fridge",
+        "AC",
+        "RO",
+        "Washing machine",
+        "Wi-Fi",
+        "Gas cylinder and stove",
+        "Almirah",
+        "Study table",
+        "Fans and lights",
+        "Fully ventilated"
+      ],
+      "description": "Fully furnished 2 BHK flat on the 4th floor with roof access and car parking, on 55 Feet Road near Holi Chowk, Dwarka Mor. Only 700 metres from Dwarka Mor Metro. Comes with 2 double beds with mattresses, sofa, fridge, AC, RO, washing machine, Wi-Fi, gas cylinder and stove, almirah, study table, fans and lights. Fully ventilated. Rent ₹18,000 per month.",
+      "address": {
+        "locality": "Dwarka Mor",
+        "line": "55 Feet Road, Holi Chowk",
+        "city": "Delhi",
+        "state": "Delhi"
+      }
+    }
+  }
+]

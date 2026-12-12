@@ -1,4 +1,4 @@
-import { videoThumb } from '@/lib/video';
+import { isFileVideo, videoThumb } from '@/lib/video';
 
 /**
  * The listing's video, first thing on the page. Dealer videos are filmed on phones (portrait), so
@@ -20,14 +20,26 @@ export function VideoStage({ src, title }: { src: string; title: string }) {
         />
       )}
       <div className="absolute inset-y-3 left-1/2 aspect-[9/16] -translate-x-1/2 overflow-hidden rounded-md shadow-overlay ring-1 ring-gold/40 sm:inset-y-4">
-        <iframe
-          title={`Video tour of ${title}`}
-          src={src}
-          allow="accelerometer; gyroscope; encrypted-media; picture-in-picture"
-          allowFullScreen
-          referrerPolicy="no-referrer-when-downgrade"
-          className="size-full"
-        />
+        {isFileVideo(src) ? (
+          <video
+            src={src}
+            poster={thumb}
+            controls
+            playsInline
+            preload="metadata"
+            aria-label={`Video tour of ${title}`}
+            className="size-full bg-black object-contain"
+          />
+        ) : (
+          <iframe
+            title={`Video tour of ${title}`}
+            src={src}
+            allow="accelerometer; gyroscope; encrypted-media; picture-in-picture"
+            allowFullScreen
+            referrerPolicy="no-referrer-when-downgrade"
+            className="size-full"
+          />
+        )}
       </div>
     </div>
   );

@@ -118,7 +118,7 @@ describe('admin properties', () => {
     );
   });
 
-  it('accepts only Bunny player links as the video and lets the admin remove it', async () => {
+  it('accepts only Bunny player or Cloudinary video links as the video and lets the admin remove it', async () => {
     const { session } = await loginAdmin();
     const good =
       'https://iframe.mediadelivery.net/embed/123456/0a1b2c3d-1111-2222-3333-444455556666';
@@ -126,6 +126,8 @@ describe('admin properties', () => {
       'http://iframe.mediadelivery.net/embed/1/x',
       'https://evil.example/embed/1/y',
       'javascript:alert(1)',
+      'https://res.cloudinary.com/demo/image/upload/v1/properties/videos/a.mp4',
+      'https://res.cloudinary.com/demo/video/upload/v1/properties/videos/a.mp4?x=<script>',
     ];
     for (const videoUrl of bad)
       expect((await session.post(`${AD}/properties`, { ...newProp, videoUrl })).status).toBe(400);
@@ -136,6 +138,10 @@ describe('admin properties', () => {
     const player =
       'https://player.mediadelivery.net/play/123456/0a1b2c3d-1111-2222-3333-444455556666';
     expect((await session.post(`${AD}/properties`, { ...newProp, videoUrl: player })).status).toBe(
+      201,
+    );
+    const cloud = 'https://res.cloudinary.com/demo/video/upload/v1/properties/videos/a-b.mp4';
+    expect((await session.post(`${AD}/properties`, { ...newProp, videoUrl: cloud })).status).toBe(
       201,
     );
     const cleared = await session.patch(`${AD}/properties/${created.body.data.id}`, {
