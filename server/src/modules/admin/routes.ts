@@ -10,11 +10,13 @@ import { AppError } from '../../utils/errors.js';
 import { VideoGuard } from '../../utils/videoGuard.js';
 import * as leads from './leadsService.js';
 import * as props from './propertiesService.js';
+import * as reviews from '../reviews/service.js';
 import { audit } from './audit.js';
 import {
   adminEnquiriesQuery,
   adminInterestsQuery,
   adminPropertiesQuery,
+  adminReviewsQuery,
   adminUsersQuery,
   createPropertyBody,
   idParams,
@@ -22,6 +24,7 @@ import {
   imageOrderBody,
   updateEnquiryBody,
   updatePropertyBody,
+  updateReviewBody,
   updateUserBody,
 } from './schema.js';
 
@@ -141,6 +144,29 @@ adminRouter.patch(
     res.json({ data: out });
   },
 );
+
+adminRouter.get('/reviews', validate({ query: adminReviewsQuery }), async (req, res) => {
+  const { page, limit } = query<{ page: number; limit: number }>(req);
+  const { items, meta } = await reviews.listAllReviews(page, limit);
+  res.json({ data: items, meta });
+});
+
+adminRouter.patch(
+  '/reviews/:id',
+  validate({ params: idParams, body: updateReviewBody }),
+  async (req, res) => {
+    const { hidden } = body<{ hidden: boolean }>(req);
+    const out = await reviews.setReviewHidden(id(req), hidden);
+    await audit(adminId(req), 'review.update', 'review', id(req), { hidden });
+    res.json({ data: out });
+  },
+);
+
+adminRouter.delete('/reviews/:id', validate({ params: idParams }), async (req, res) => {
+  const out = await reviews.deleteReviewById(id(req));
+  await audit(adminId(req), 'review.delete', 'review', id(req));
+  res.json({ data: out });
+});
 
 adminRouter.get('/export/leads.csv', async (req, res) => {
   await audit(adminId(req), 'leads.export', 'user');

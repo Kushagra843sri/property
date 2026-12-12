@@ -126,6 +126,16 @@ Set these **before the first build** (they are baked in at build time). After de
 - Several API instances need the Redis store (section 2); a single instance does not.
 - Real provider adapters (Resend, Cloudinary) and Google token verification have never run against live accounts; test each right after setting the keys.
 
+## Reviews: create the indexes once
+
+Production does not build indexes automatically (`config/db.ts`). Run once in `mongosh` against the live database:
+
+```js
+db.reviews.createIndex({ user: 1, property: 1 }, { unique: true });
+db.reviews.createIndex({ property: 1, hidden: 1, createdAt: -1 });
+db.reviews.createIndex({ createdAt: -1 });
+```
+
 ## Google sign-in (optional, free)
 
 1. In Google Cloud Console create a project, set up the **OAuth consent screen** (External) and **publish** it (otherwise only listed test users can sign in).

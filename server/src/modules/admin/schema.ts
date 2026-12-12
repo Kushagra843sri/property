@@ -142,5 +142,9 @@ export const adminEnquiriesQuery = z
 
 export const updateEnquiryBody = z.object({ status: z.enum(ENQUIRY_STATUSES) }).strict();
 
+export const adminReviewsQuery = z.object(paginationShape).strict();
+
+export const updateReviewBody = z.object({ hidden: z.boolean() }).strict();
+
 export type CreatePropertyBody = z.infer<typeof createPropertyBody>;
 export type UpdatePropertyBody = z.infer<typeof updatePropertyBody>;

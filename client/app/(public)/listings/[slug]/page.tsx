@@ -6,6 +6,7 @@ import { Gallery } from '@/components/listings/Gallery';
 import { VideoStage } from '@/components/listings/VideoStage';
 import { InterestButton } from '@/components/listings/InterestButton';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { Reviews } from '@/components/listings/Reviews';
 import { Badge } from '@/components/ui/Badge';
 import { LinkButton } from '@/components/ui/Button';
 import { ApiError, serverGet } from '@/lib/api';
@@ -236,6 +237,8 @@ export default async function PropertyPage({ params }: { params: Params }) {
               </a>
             </section>
           )}
+
+          <Reviews propertyId={p.id} />
         </div>
 
         <aside

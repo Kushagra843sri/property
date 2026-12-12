@@ -6,7 +6,7 @@ This guide explains how to run your website day to day. You do not need any tech
 
 1. Open your website and press **Sign in** at the top right (the same button everyone uses).
 2. Type your admin **email** and **password**, then press **Sign in**. Do not use the Google button; it is not for admin accounts.
-3. You go straight to the **Dashboard**. Later, the **Admin** button in the top bar takes you back to it. On the left (or the top, on a phone) are: Dashboard, Listings, Leads, Interests, Enquiries.
+3. You go straight to the **Dashboard**. Later, the **Admin** button in the top bar takes you back to it. On the left (or the top, on a phone) are: Dashboard, Listings, Leads, Interests, Enquiries, Reviews.
 
 If you forget your password, ask your developer to reset it. Never share your password. After too many wrong tries the site makes you wait a few minutes; this protects you.
 
@@ -88,6 +88,10 @@ _Picture: `docs/screenshots/admin-leads-1280.png`_
 When a signed-in visitor presses **I am interested** on a property, you get an **email** with their name, phone, email and a link to the property. It also appears under **Interests**. It means "this person would like you to call them about this property". It is not a booking or an offer. Please call them soon: the first quick call matters.
 
 The **Interests** page shows who liked what, and whether your email alert was sent. If it says "No, check email setup", tell your developer.
+
+## Reviews
+
+Signed-in visitors can rate a listing from 1 to 5 stars and leave a comment. Reviews appear **immediately**, so check **Reviews** regularly. **Hide** removes one from the website and can be undone; **Delete** removes it for good (the person can then post again).
 
 ## Enquiries
 

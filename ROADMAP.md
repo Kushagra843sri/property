@@ -71,6 +71,11 @@ Claude: work top-down, one item at a time, tick `[x]` when the definition of don
 - [ ] Drop the old `phone_1` index on any existing database (see `docs/deploy.md`)
 - [x] Video links on listings (Bunny Stream embeds): `videoUrl` field, admin form, portrait video stage at the top of the listing page, preview picture on cards
 
+## Listing reviews (owner request 2026-12-08)
+
+- [x] Ratings and comments on listing pages, with admin hide/delete
+- [ ] Owner: check the new privacy-page wording about reviews
+
 ## Phase 6 — Ideas for later (do NOT build without approval)
 
 - [ ] Bulk email/WhatsApp promotion to consenting users

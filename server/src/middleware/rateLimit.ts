@@ -36,5 +36,6 @@ export const otpLimiter = make(15 * MIN, 10, 'otp');
 export const enquiryLimiter = make(15 * MIN, 5, 'enquiry');
 export const videoLimiter = make(15 * MIN, 10, 'video');
 export const interestLimiter = make(MIN, 10, 'interest');
+export const reviewLimiter = make(15 * MIN, 10, 'review');
 // Password and Google sign-in, admins included, so it stays strict (8 tries per 15 minutes per IP).
 export const loginLimiter = make(15 * MIN, 8, 'login');

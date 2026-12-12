@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { PASSWORD, adminSignIn, newPerson, signUp } from './helpers';
 
@@ -216,4 +217,33 @@ test('5. admin adds photos and a video from the computer while creating a listin
   await expect(page).toHaveURL(/\/admin\/listings\/[0-9a-f]{24}$/);
   await expect(page.getByRole('heading', { name: 'Photos (1)' })).toBeVisible(); // uploaded after saving
   await expect(page.getByLabel('Video (optional)')).toHaveValue(/mediadelivery\.net\/embed\//);
+});
+
+test('@mobile a signed-in visitor reviews a listing and the admin hides it', async ({
+  page,
+  browser,
+}) => {
+  const comment = `Bright rooms ${Date.now()}`;
+  await page.goto('/listings');
+  await page.locator('a[href^="/listings/"]').first().click();
+  const section = page.locator('section[aria-labelledby="reviews"]');
+  await section.getByRole('button', { name: 'Sign in to write a review' }).click();
+  await signUp(page, newPerson());
+  await section.getByRole('radio', { name: '4 stars' }).check({ force: true });
+  await section.getByLabel('Your feedback (optional)').fill(comment);
+  await section.getByRole('button', { name: 'Post review' }).click();
+  await expect(section.getByRole('listitem').filter({ hasText: comment })).toBeVisible();
+  const scan = await new AxeBuilder({ page })
+    .include('section[aria-labelledby="reviews"]')
+    .analyze();
+  expect(scan.violations).toEqual([]);
+
+  const admin = await (await browser.newContext()).newPage();
+  await adminSignIn(admin);
+  await admin.goto('/admin/reviews');
+  const row = admin.getByRole('row').filter({ hasText: comment });
+  await row.getByRole('button', { name: 'Hide' }).click();
+  await expect(row.getByRole('button', { name: 'Show' })).toBeVisible();
+  await page.reload();
+  await expect(section.getByText('Your review is not shown on the website.')).toBeVisible();
 });
