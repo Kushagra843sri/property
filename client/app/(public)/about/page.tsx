@@ -18,23 +18,27 @@ export default function AboutPage() {
           {/* PLACEHOLDER: replace with the dealer's real story, experience and areas served. */}
           <p className="max-w-[var(--measure)] text-lg">
             {SITE.dealer.bio ??
-              `${SITE.name} shows a hand-picked set of properties and answers every enquiry personally. A fuller story about the dealer, their experience and the areas they cover will appear here.`}
+              `${SITE.name} is run by ${SITE.dealer.name}. We show a hand-picked set of properties and answer every enquiry personally.`}
           </p>
           <LinkButton href="/contact" size="lg" className="mt-8">
             Get in touch
           </LinkButton>
         </div>
-        <div className="lg:col-span-5">
+        <figure className="lg:col-span-5">
           <Image
             src="/brand/owner.jpg"
-            alt={`${SITE.name} owner, seated at the office desk`}
+            alt={`${SITE.dealer.name}, owner of ${SITE.name}`}
             width={540}
             height={1200}
             sizes="(min-width: 1024px) 40vw, 100vw"
             className="aspect-[4/5] w-full rounded-lg object-cover object-top"
             priority
           />
-        </div>
+          <figcaption className="mt-3">
+            <span className="font-display text-xl">{SITE.dealer.name}</span>
+            <span className="block text-muted">Owner, {SITE.name}</span>
+          </figcaption>
+        </figure>
       </div>
     </div>
   );

@@ -32,8 +32,8 @@ export const SITE = {
   },
   mapUrl: 'https://goo.gl/maps/UQ1mAEAHvRVKA77u9?g_st=aw', // the street address is not supplied yet
   hours: [{ days: 'Every day', time: '9:00 am to 9:00 pm' }],
-  // PLACEHOLDER: dealer bio and photo for the About page
-  dealer: { name: 'Dealer Name', bio: null as string | null },
+  // PLACEHOLDER: the dealer's own bio for the About page (name and photo are real)
+  dealer: { name: 'Rahul', bio: null as string | null },
 } as const;
 
 export const SERVICES = [
